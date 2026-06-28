@@ -1,0 +1,195 @@
+/* ==========================================================================
+   1. RESET & SETUP DASAR
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Memastikan padding tidak merusak ukuran elemen */
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #faf6f0; /* Latar belakang krem lembut (tidak mencolok) */
+    color: #1a1a1a; /* Warna teks abu-abu sangat gelap agar nyaman dibaca */
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. SIHIR UTAMA: KOTAK BRUTALISM (Ciri Khas Pilihanmu)
+   ========================================================================== */
+.box-brutal {
+    background-color: #ffffff;
+    border: 3px solid #1a1a1a; /* Garis tepi hitam tebal */
+    box-shadow: 5px 5px 0px #1a1a1a; /* Bayangan kotak kaku tanpa efek blur */
+    padding: 30px;
+    border-radius: 8px; /* Sudut sedikit membulat agar terlihat modern/soft */
+    transition: all 0.2s ease; /* Efek animasi halus saat berinteraksi */
+}
+
+/* Efek interaksi mikro saat kursor diarahkan ke kotak */
+.box-brutal:hover {
+    transform: translate(-2px, -2px); /* Kotak agak bergeser ke atas kiri */
+    box-shadow: 7px 7px 0px #1a1a1a; /* Bayangannya jadi lebih tebal */
+}
+
+/* ==========================================================================
+   3. NAVIGASI BAR (NAVBAR)
+   ========================================================================== */
+.navbar {
+    display: flex; /* Mengatur menu berjejer ke samping */
+    justify-content: space-between; /* Logo di kiri, menu di kanan */
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto 40px auto; /* Memposisikan di tengah dan memberi jarak ke bawah */
+    padding: 10px 0;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none; /* Menghilangkan titik hitam pada daftar */
+    gap: 20px; /* Jarak antar menu navigasi */
+}
+
+.nav-links a {
+    text-decoration: none; /* Menghilangkan garis bawah pada link */
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    text-decoration: underline; /* Garis bawah muncul hanya saat di-hover */
+}
+
+/* ==========================================================================
+   4. LAYOUT HERO SECTION
+   ========================================================================== */
+.hero-section {
+    max-width: 1000px;
+    margin: 0 auto 60px auto; /* Ketengah dan beri jarak ke bawah */
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    max-width: 600px;
+}
+
+/* ==========================================================================
+   5. LAYOUT PROYEK (MENGGUNAKAN CSS GRID)
+   ========================================================================== */
+.proyek-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.judul-section {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.grid-proyek {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsif otomatis! */
+    gap: 25px; /* Jarak antar kartu proyek */
+}
+
+/* ==========================================================================
+   6. TOMBOL-TOMBOL (BUTTONS)
+   ========================================================================== */
+.btn-utama, .btn-sekunder {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid #1a1a1a;
+    border-radius: 6px;
+    transition: all 0.1s ease;
+}
+
+.btn-utama {
+    background-color: #e0f2fe; /* Warna biru muda yang sangat lembut */
+    color: #1a1a1a;
+    padding: 12px 24px;
+}
+
+.btn-utama:hover {
+    background-color: #bae6fd;
+    transform: translateY(-2px);
+}
+
+.btn-sekunder {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    margin-top: 15px;
+}
+
+.btn-sekunder:hover {
+    background-color: #f3f4f6;
+}
+
+/* ==========================================================================
+   7. KOMPONEN KARTU BERGAMBAR
+   ========================================================================== */
+.kartu-gambar {
+    display: flex;
+    flex-direction: column;
+    padding: 15px; /* Padding kita buat lebih kecil dari box sebelumnya */
+    gap: 15px; /* Jarak antara gambar dan teks */
+}
+
+.gambar-cover {
+    width: 100%;
+    height: 200px; /* Tinggi gambar diseragamkan */
+    object-fit: cover; /* Memastikan gambar tidak gepeng, akan terpotong rapi */
+    border: 2px solid #1a1a1a; /* Garis tepi pada gambar agar serasi dengan brutalism */
+    border-radius: 4px;
+}
+
+.teks-kartu h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.teks-kartu p {
+    font-size: 0.95rem;
+    color: #4a4a4a;
+}
+
+/* ==========================================================================
+   8. ELEMEN DEKORASI (STIKER MELAYANG)
+   ========================================================================== */
+
+/* PENTING: Elemen pembungkus harus diset menjadi relative 
+   agar elemen di dalamnya bisa melayang mengikutinya, bukan mengikuti halaman web */
+.hero-section {
+    position: relative; 
+}
+
+.stiker-vintage {
+    position: absolute; /* Membuat gambar melayang bebas dari aturan layout standar */
+    top: -35px; /* Menggeser gambar 35px ke atas hingga sedikit keluar kotak */
+    right: -30px; /* Menggeser gambar 30px ke kanan */
+    width: 100px; /* Ukuran stiker, sesuaikan jika gambar aslimu terlalu besar */
+    
+    /* Memutar gambar sedikit agar terlihat seperti ditempel manual */
+    transform: rotate(15deg); 
+    
+    /* Memastikan stiker berada di lapisan paling atas */
+    z-index: 10; 
+    
+    /* Animasi mulus saat berinteraksi */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+/* Efek saat stiker diarahkan oleh kursor (hover) */
+.stiker-vintage:hover {
+    /* Stiker akan meluruskan diri dan sedikit membesar seperti gaya kartun */
+    transform: rotate(0deg) scale(1.15); 
+}
