@@ -193,3 +193,57 @@ body {
     /* Stiker akan meluruskan diri dan sedikit membesar seperti gaya kartun */
     transform: rotate(0deg) scale(1.15); 
 }
+
+/* ==========================================================================
+   9. RESPONSIVE & HAMBURGER MENU (PENGATURAN HP)
+   ========================================================================== */
+
+/* Styling bentuk tombol hamburger (Secara default disembunyikan di Laptop) */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Membentuk garis-garis pada hamburger */
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #1a1a1a;
+    transition: all 0.3s ease;
+}
+
+/* MEDIA QUERY: Aturan di dalam kurung kurawal ini HANYA JALAN di layar ukuran HP (maksimal lebar 768px) */
+@media (max-width: 768px) {
+    
+    /* 1. Tampilkan tombol garis tiganya */
+    .hamburger {
+        display: flex; 
+    }
+
+    /* 2. Sembunyikan menu jejer aslinya dengan menggesernya ke luar layar sebelah kanan (-100%) */
+    .nav-links {
+        position: absolute;
+        top: 70px; /* Jarak dari atas */
+        right: -100%; 
+        flex-direction: column; /* Ubah menu jadi turun ke bawah, bukan ke samping */
+        background-color: #ffffff;
+        width: 100%; /* Lebar menu memenuhi layar */
+        text-align: center;
+        border-bottom: 3px solid #1a1a1a;
+        box-shadow: 0px 5px 0px #1a1a1a;
+        transition: right 0.3s ease; /* Efek geser mulus */
+        padding: 20px 0;
+        z-index: 999; /* Memastikan menu selalu berada di tumpukan paling atas */
+    }
+
+    /* 3. Class "aktif" ini nanti akan dimunculkan oleh Javascript. Jika aktif, menu bergeser masuk ke dalam layar */
+    .nav-links.aktif {
+        right: 0; 
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+}

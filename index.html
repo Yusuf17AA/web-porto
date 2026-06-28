@@ -13,8 +13,17 @@
 </head>
 <body>
 
+<!-- NAVIGASI ATAS -->
     <nav class="navbar">
         <h2 class="logo">Yusuf.</h2>
+        
+        <!-- Tombol Hamburger (Garis 3) ditambahkan di sini -->
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
         <ul class="nav-links">
             <li><a href="index.html">Beranda</a></li>
             <li><a href="proyek.html">Proyek</a></li>
@@ -23,7 +32,7 @@
         </ul>
     </nav>
 
-<section class="hero-section box-brutal">
+    <section class="hero-section box-brutal">
         
         <img src="./aset/senyum.png" alt="Stiker Kartun Retro" class="stiker-vintage">
 
@@ -35,5 +44,17 @@
             <a href="cv-yusuf.pdf" download class="btn-sekunder" style="margin-left: 10px;">📄 Download CV</a>
         </div>
     </section>
+
+<!-- Script Logika Hamburger Menu -->
+    <script>
+        // Mencari elemen tombol dan menu di dalam HTML
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".nav-links");
+
+        // Memberikan perintah saat tombol diklik
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("aktif");
+        });
+    </script>
 </body>
 </html>
