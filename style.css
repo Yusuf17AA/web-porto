@@ -10,6 +10,8 @@
 /* INI KUNCI RAHASIANYA DER: Mencegah layar bocor atau geser ke samping di HP */
 html, body {
     overflow-x: hidden; 
+    width: 100%; /* Paksa lebar layar maksimal 100% ga boleh lebih */
+    position: relative; /* Ngunci semua elemen biar ga kabur dari layar */
 }
 
 body {
@@ -222,6 +224,18 @@ body {
 /* MEDIA QUERY: Aturan di dalam kurung kurawal ini HANYA JALAN di layar ukuran HP (maksimal lebar 768px) */
 @media (max-width: 768px) {
     
+    /* Jinakin stiker biar ga nyundul batas kanan layar */
+    .stiker-vintage {
+        right: 0px; 
+        top: -20px;
+        width: 75px; /* Kecilin dikit stikernya khusus di HP */
+    }
+
+    /* Paksa kotak proyek full 1 ke bawah biar ga melar ke samping */
+    .grid-proyek {
+        grid-template-columns: 1fr; 
+    }
+
     /* 1. Tampilkan tombol garis tiganya */
     .hamburger {
         display: flex; 
