@@ -7,6 +7,11 @@
     box-sizing: border-box; /* Memastikan padding tidak merusak ukuran elemen */
 }
 
+/* INI KUNCI RAHASIANYA DER: Mencegah layar bocor atau geser ke samping di HP */
+html, body {
+    overflow-x: hidden; 
+}
+
 body {
     font-family: 'Space Grotesk', sans-serif;
     background-color: #faf6f0; /* Latar belakang krem lembut (tidak mencolok) */
