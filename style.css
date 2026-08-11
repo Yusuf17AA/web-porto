@@ -227,25 +227,26 @@ body {
         display: flex; 
     }
 
-    /* 2. Sembunyikan menu jejer aslinya dengan menggesernya ke luar layar sebelah kanan (-100%) */
+    /* 2. Sembunyikan menu jejer aslinya dengan MENGGUNAKAN TRANSFORM */
     .nav-links {
         position: absolute;
         top: 70px; /* Jarak dari atas */
-        right: -100%; 
+        right: 0; /* Bikin posisinya nempel di kanan layarnya dulu */
+        transform: translateX(100%); /* INI JURUS BARUNYA DER: Geser visualnya ke luar layar 100% tanpa bikin melar */
         flex-direction: column; /* Ubah menu jadi turun ke bawah, bukan ke samping */
         background-color: #ffffff;
         width: 100%; /* Lebar menu memenuhi layar */
         text-align: center;
         border-bottom: 3px solid #1a1a1a;
         box-shadow: 0px 5px 0px #1a1a1a;
-        transition: right 0.3s ease; /* Efek geser mulus */
+        transition: transform 0.3s ease; /* Animasinya kita ubah dari ngikutin right jadi ngikutin transform */
         padding: 20px 0;
         z-index: 999; /* Memastikan menu selalu berada di tumpukan paling atas */
     }
 
     /* 3. Class "aktif" ini nanti akan dimunculkan oleh Javascript. Jika aktif, menu bergeser masuk ke dalam layar */
     .nav-links.aktif {
-        right: 0; 
+        transform: translateX(0); /* Balikin posisinya masuk ke dalam layar */
     }
 
     .nav-links li {
