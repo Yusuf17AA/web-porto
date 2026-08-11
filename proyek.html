@@ -9,11 +9,11 @@
 </head>
 <body>
 
-<!-- NAVIGASI ATAS -->
+    <!-- NAVIGASI ATAS -->
     <nav class="navbar">
         <h2 class="logo">Yusuf.</h2>
         
-        <!-- Tombol Hamburger (Garis 3) ditambahkan di sini -->
+        <!-- Tombol Hamburger -->
         <div class="hamburger">
             <span class="bar"></span>
             <span class="bar"></span>
@@ -28,26 +28,46 @@
         </ul>
     </nav>
 
+    <!-- BAGIAN PROYEK (Digabung dalam satu section agar Grid-nya bekerja maksimal) -->
     <section class="proyek-section">
         <h1 class="judul-section">Proyek</h1>
-        <p style="margin-bottom: 30px;">Berikut adalah beberapa eksplorasi web yang saya buat.</p>
+        <p style="margin-bottom: 30px;">Berikut adalah beberapa eksplorasi dan sistem web yang saya buat.</p>
         
         <div class="grid-proyek">
+            
+            <!-- Proyek 1: Pembelajaran Udemy -->
             <div class="kartu-proyek box-brutal">
-                <h3>Pembelajaran Udemy </h3>
+                <h3>Pembelajaran Udemy</h3>
                 <p>Pembelajaran Udemy pada bagian Modul CSS.</p>
-                <a href="https://yusuf17aa.github.io/annisa-adha/" class="btn-sekunder">Project</a>
+                <a href="https://yusuf17aa.github.io/annisa-adha/" target="_blank" class="btn-sekunder">Project</a>
             </div>
+
+            <!-- Proyek 2: Logistik (Dengan Bullet Points) -->
+            <div class="kartu-proyek box-brutal">
+                <h3>Aplikasi Web Manajemen Operasional Logistik</h3>
+                
+                <!-- Daftar List Deskripsi -->
+                <ul style="margin-left: 20px; margin-bottom: 20px; font-size: 0.95rem; color: #4a4a4a;">
+                    <li style="margin-bottom: 8px;">Merancang dan mengembangkan aplikasi web operasional menggunakan <strong>Next.js</strong>, menyediakan antarmuka yang responsif untuk kemudahan akses dari perangkat mobile.</li>
+                    <li style="margin-bottom: 8px;">Membangun arsitektur database relasional dengan <strong>PostgreSQL 16</strong> untuk mengelola master data lebih dari 400 pelanggan secara terpusat.</li>
+                    <li style="margin-bottom: 8px;">Mengimplementasikan fitur <em>Role-Based Access Control</em> (RBAC) untuk 16 akun pengguna, membatasi hak akses spesifik (seperti akses edit pada modul Surat Jalan) antara Super Admin, Operasional, dan Driver.</li>
+                    <li style="margin-bottom: 8px;">Mengintegrasikan fitur generate laporan ke dalam format PDF dengan stabilitas tinggi untuk kebutuhan rekapitulasi data harian.</li>
+                    <li style="margin-bottom: 8px;">Mengelola deployment ke server menggunakan containerization <strong>Docker</strong> dan konfigurasi reverse proxy <strong>Caddy</strong> untuk memastikan performa sistem yang optimal.</li>
+                    <li style="margin-bottom: 8px;">Menggunakan Git dan GitHub untuk version control serta Visual Studio Code untuk manajemen codebase.</li>
+                </ul>
+                
+                <!-- Perbaikan link dengan menambahkan https:// -->
+                <a href="https://dlplogistik.com" target="_blank" class="btn-sekunder">Project</a>
+            </div>
+
         </div>
     </section>
 
     <!-- Script Logika Hamburger Menu -->
     <script>
-        // Mencari elemen tombol dan menu di dalam HTML
         const hamburger = document.querySelector(".hamburger");
         const navLinks = document.querySelector(".nav-links");
 
-        // Memberikan perintah saat tombol diklik
         hamburger.addEventListener("click", () => {
             navLinks.classList.toggle("aktif");
         });
